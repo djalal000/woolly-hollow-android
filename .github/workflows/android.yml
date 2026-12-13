@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -34,6 +37,16 @@ jobs:
         with:
           name: woolly-hollow-test-apk
           path: android/app/build/outputs/apk/debug/*.apk
+
+      - name: Publish the test APK as a GitHub release (easy to download on the phone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk woolly-hollow.apk
+          gh release create "test-${{ github.run_number }}" woolly-hollow.apk \
+            --title "Woolly Hollow test build ${{ github.run_number }}" \
+            --notes "Test APK for installing on your phone (not for Google Play). Built from ${{ github.sha }}." \
+            --prerelease
 
       # Only runs after you add the four signing secrets in GitHub (Settings > Secrets and variables > Actions)
       - name: Build signed bundle for Google Play
