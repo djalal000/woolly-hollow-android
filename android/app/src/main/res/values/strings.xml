@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Woolly Hollow</string>
+    <string name="title_activity_main">Woolly Hollow</string>
+    <string name="package_name">com.woollyhollow.game</string>
+    <string name="custom_url_scheme">com.woollyhollow.game</string>
+</resources>

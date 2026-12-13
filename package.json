@@ -1,0 +1,1 @@
+{"name":"woolly-hollow","version":"1.0.0","private":true,"scripts":{"sync":"cap sync android","open":"cap open android"},"dependencies":{"@capacitor/android":"^8.7.1","@capacitor/app":"^8.1.2","@capacitor/cli":"^8.7.1","@capacitor/core":"^8.7.1"}}
